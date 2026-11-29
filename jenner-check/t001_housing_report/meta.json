@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_housing_report",
+  "source_file": "Group11_4887EA.sas",
+  "source_blob_sha": "ba4f7e05bf563b3c92310734665136361eb71dae",
+  "source_commit": "86f36094276ce3f5e1c3fd145f019c09b9da3824",
+  "notes": "Housing report script; the proc import of Project_Housing.csv (not in repo) replaced by an inline datalines step with the same columns (15 rows); all PROC SQL / SGPLOT / SGPIE steps unchanged."
+}

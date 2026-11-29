@@ -1,0 +1,167 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* Stand-in for the proc import of Project_Housing.csv (file not in the repo):
+4             same columns, a few sample rows. */
+5          data Data;
+6            infile datalines dsd truncover;
+7            length FlatType $20;
+8            input FlatType $ Totalbeds Totalbaths Totalreceptions price;
+9          datalines;
+25         ;
+26         run;
+NOTE: DATA WORK.DATA
+
+NOTE: Processing inline DATALINES (15 lines)
+
+NOTE: The data set WORK.DATA has 15 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+27
+28
+29
+30         proc sql;
+31             select *
+32             from Data(obs=20);
+33         run;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+34
+35
+36         proc sgplot data=Data;
+37           title "Average Number of Receptions by Property Type";
+38           vbar FlatType / response=Totalreceptions stat=mean;
+39         run;
+NOTE: PROC SGPLOT data=WORK.DATA
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+40
+41
+42         proc sql;
+43         create table Flatpopulation as
+44         select FlatType,count(FlatType) as population from Data
+45         	GROUP BY FlatType;
+46
+47         run;
+NOTE: PROC SQL 
+
+NOTE: Table WORK.FLATPOPULATION created.
+NOTE: PROC SQL statement used.
+48
+49         proc sgpie data = Flatpopulation;
+50         	title "Contribution of House Type";
+51         	pie FlatType/ response=population datalabeldisplay=(response percent );
+52         run;
+NOTE: PROC SGPIE data=WORK.FLATPOPULATION
+
+NOTE: PROC SGPIE output written to: ./ods_output/sgpie.svg
+53
+54
+55
+56         proc sql;
+57         create table Frequency1 as
+58           select FlatType, Totalbaths, count(*) as Frequency
+59           from Data
+60           where FlatType in ('flat', 'terraced house')
+61           group by FlatType, Totalbaths;
+62
+63           select* from Frequency1
+64         run;
+NOTE: PROC SQL 
+
+NOTE: Table WORK.FREQUENCY1 created.
+NOTE: PROC SQL statement used.
+65
+66         proc sgplot data=Frequency1;
+67           title "Distribution of the number Bathrooms by FlatType";
+68           vbox Totalbaths / category=FlatType;
+69         run;
+NOTE: PROC SGPLOT data=WORK.FREQUENCY1
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot1.svg
+70
+71         proc sql;
+72         create table Turnover1 as
+73           select FlatType, sum(price) as Turnover
+74           from Data
+75           group by FlatType
+76           order by Turnover desc;
+77
+78           select * from Turnover1;
+79         run;
+NOTE: PROC SQL 
+
+NOTE: Table WORK.TURNOVER1 created.
+NOTE: PROC SQL statement used.
+80
+81         proc sgplot data=Turnover1;
+82           title "Turnover by FlatType";
+83           vbar FlatType / response=Turnover;
+84           xaxis discreteorder=data;
+85         run;
+NOTE: PROC SGPLOT data=WORK.TURNOVER1
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot2.svg
+86         /*proc sgplot data=Data;
+87           title "Scatter Plot";
+88           scatter x=Totalbeds Totalbaths y=price;
+89         run;
+90         */
+91         /*proc sql;
+92           create table AvgPriceBeds as
+93           select Totalbeds, FlatType, mean(Price) as Avg_Price
+94           from Data
+95           group by Totalbeds, FlatType;
+96           select* from AvgPriceBeds;
+97         quit;
+98         proc sgplot data=AvgPriceBeds;
+99           scatter x=FlatType y=Totalbeds / colorresponse=Avg_Price colormodel=(viridis);
+100          xaxis display=(nolabel);
+101          yaxis grid;
+102        run;*/
+103        proc sql;
+104          create table AvgPriceBeds as
+105          select Totalbeds,mean(Price) as Avg_Price
+106          from Data
+107          group by Totalbeds;
+108          select* from AvgPriceBeds;
+109
+110        run;
+NOTE: PROC SQL 
+
+NOTE: Table WORK.AVGPRICEBEDS created.
+NOTE: PROC SQL statement used.
+111        proc sql;
+112          create table AvgPriceBaths as
+113          select Totalbaths,mean(Price) as Avg_Price
+114          from Data
+115          group by Totalbaths;
+116          select* from AvgPriceBaths;
+117
+118        run;
+NOTE: PROC SQL 
+
+NOTE: Table WORK.AVGPRICEBATHS created.
+NOTE: PROC SQL statement used.
+119        proc sgplot data=AvgPriceBeds;
+120            title 'Scatter of Beds-AvgPrice';
+121            scatter x=Totalbeds y=Avg_Price;
+122
+123
+124
+125        run;
+NOTE: PROC SGPLOT data=WORK.AVGPRICEBEDS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot3.svg
+126        proc sgplot data=AvgPriceBaths;
+127        	TITLE 'Scatter of Bathrooms-AvgPrice';
+128            scatter x = Totalbaths  y = Avg_Price;
+129
+130
+131        run;
+NOTE: PROC SGPLOT data=WORK.AVGPRICEBATHS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot4.svg
+132

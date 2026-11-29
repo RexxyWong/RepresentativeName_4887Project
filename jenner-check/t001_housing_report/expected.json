@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-11-29T08:40:57.387718Z",
+  "_captured_run_id": "r_e3756b56543247799a3ae027baf6f198",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Table WORK.FREQUENCY1 created.",
+    "NOTE: Table WORK.TURNOVER1 created.",
+    "NOTE: Table WORK.AVGPRICEBEDS created.",
+    "NOTE: PROC SGPLOT data=WORK.TURNOVER1"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

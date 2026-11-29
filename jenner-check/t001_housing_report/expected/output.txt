@@ -1,0 +1,53 @@
+                                                   The Jenner System               08:40 Sunday, November 29, 2026     1
+
+FlatType              Totalbeds  Totalbaths  Totalreceptions     price
+----------------------------------------------------------------------
+flat                          2           1                1    350000
+flat                          1           1                1    250000
+flat                          3           2                1    520000
+flat                          2           2                2    410000
+terraced house                3           1                2    480000
+terraced house                4           2                2    650000
+terraced house                3           2                1    520000
+terraced house                2           1                1    390000
+house                         4           3                3    900000
+house                         5           3                2   1100000
+house                         3           2                2    720000
+bungalow                      2           1                2    430000
+bungalow                      3           1                1    455000
+flat                          4           2                2    600000
+terraced house                5           3                3    780000
+                                               Contribution of House Type          08:40 Sunday, November 29, 2026     2
+
+FlatType              Totalbaths  Frequency
+-------------------------------------------
+flat                           1          2
+flat                           2          3
+terraced house                 1          2
+terraced house                 2          2
+terraced house                 3          1
+                                    Distribution of the number Bathrooms by FlatType                                   3
+                                                                                   08:40 Sunday, November 29, 2026
+
+FlatType              Turnover
+------------------------------
+terraced house         2820000
+house                  2720000
+flat                   2130000
+bungalow                885000
+                                                  Turnover by FlatType             08:40 Sunday, November 29, 2026     4
+
+Totalbeds  Avg_Price
+--------------------
+        1     250000
+        2     395000
+        3     539000
+        4   716666.7
+        5     940000
+                                                  Turnover by FlatType             08:40 Sunday, November 29, 2026     5
+
+Totalbaths  Avg_Price
+---------------------
+         1     392500
+         2     570000
+         3   926666.7
